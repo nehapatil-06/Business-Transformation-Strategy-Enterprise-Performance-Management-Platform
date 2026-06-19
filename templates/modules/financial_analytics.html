@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+
+{% block title %}Financial Analytics - Business Transformation Platform{% endblock %}
+
+{% block main_content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="h3">Financial Analytics</h1>
+            <p class="text-muted">Comprehensive financial performance analysis</p>
+        </div>
+    </div>
+    
+    <!-- Financial KPI Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-primary">
+                            <i class="bi bi-currency-dollar"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Revenue 2024</h6>
+                            <h3 class="mb-0">${{ "{:,.2f}".format(revenue_2024) }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-success">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Revenue Growth</h6>
+                            <h3 class="mb-0">{{ "{:.2f}%".format(revenue_growth) }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-info">
+                            <i class="bi bi-pie-chart"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Profit Margin</h6>
+                            <h3 class="mb-0">{{ "{:.2f}%".format(profit_margin) }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-warning">
+                            <i class="bi bi-graph-down"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Total Expenses</h6>
+                            <h3 class="mb-0">${{ "{:,.2f}".format(expenses_2024) }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Charts -->
+    <div class="row mb-4">
+        <div class="col-lg-8 mb-4">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-graph-up"></i> Monthly Revenue Trend</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="monthlyRevenueChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 mb-4">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-pie-chart"></i> Expense Breakdown</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="expenseBreakdownChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-4">
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-globe"></i> Revenue by Region</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="regionalRevenueChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-calculator"></i> Financial Summary</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped">
+                        <tbody>
+                            <tr>
+                                <td><strong>Total Revenue (2024)</strong></td>
+                                <td class="text-end">${{ "{:,.2f}".format(revenue_2024) }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Revenue (2023)</strong></td>
+                                <td class="text-end">${{ "{:,.2f}".format(revenue_2023) }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Expenses (2024)</strong></td>
+                                <td class="text-end">${{ "{:,.2f}".format(expenses_2024) }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Net Profit</strong></td>
+                                <td class="text-end text-success">${{ "{:,.2f}".format(profit) }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Revenue Growth</strong></td>
+                                <td class="text-end">{{ "{:.2f}%".format(revenue_growth) }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Profit Margin</strong></td>
+                                <td class="text-end">{{ "{:.2f}%".format(profit_margin) }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Monthly Revenue Chart
+const monthlyRevenueCtx = document.getElementById('monthlyRevenueChart').getContext('2d');
+const monthlyRevenueData = {{ monthly_revenue | tojson }};
+new Chart(monthlyRevenueCtx, {
+    type: 'line',
+    data: {
+        labels: monthlyRevenueData.map(d => 'Month ' + d[0]),
+        datasets: [{
+            label: 'Revenue',
+            data: monthlyRevenueData.map(d => d[1]),
+            borderColor: 'rgb(75, 192, 192)',
+            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            tension: 0.1,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    callback: function(value) {
+                        return '$' + value.toLocaleString();
+                    }
+                }
+            }
+        }
+    }
+});
+
+// Expense Breakdown Chart
+const expenseBreakdownCtx = document.getElementById('expenseBreakdownChart').getContext('2d');
+const expenseBreakdownData = {{ expense_categories | tojson }};
+new Chart(expenseBreakdownCtx, {
+    type: 'doughnut',
+    data: {
+        labels: expenseBreakdownData.map(d => d[0]),
+        datasets: [{
+            data: expenseBreakdownData.map(d => d[1]),
+            backgroundColor: [
+                'rgb(255, 99, 132)',
+                'rgb(54, 162, 235)',
+                'rgb(255, 205, 86)',
+                'rgb(75, 192, 192)',
+                'rgb(153, 102, 255)',
+                'rgb(255, 159, 64)',
+                'rgb(201, 203, 207)'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+// Regional Revenue Chart
+const regionalRevenueCtx = document.getElementById('regionalRevenueChart').getContext('2d');
+const regionalRevenueData = {{ regional_revenue | tojson }};
+new Chart(regionalRevenueCtx, {
+    type: 'bar',
+    data: {
+        labels: regionalRevenueData.map(d => d[0]),
+        datasets: [{
+            label: 'Revenue',
+            data: regionalRevenueData.map(d => d[1]),
+            backgroundColor: 'rgba(54, 162, 235, 0.8)',
+            borderColor: 'rgb(54, 162, 235)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    callback: function(value) {
+                        return '$' + (value / 1000000).toFixed(1) + 'M';
+                    }
+                }
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Transformation Initiative - Business Transformation Platform{% endblock %}
+
+{% block main_content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3">Edit Transformation Initiative</h1>
+                    <p class="text-muted">Update transformation initiative details</p>
+                </div>
+                <a href="{{ url_for('transformation_initiatives') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Back to Initiatives
+                </a>
+            </div>
+            
+            <div class="card glass-card">
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('edit_transformation_initiative', id=initiative.id) }}">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="initiative_name" class="form-label">Initiative Name *</label>
+                                <input type="text" class="form-control" id="initiative_name" name="initiative_name" value="{{ initiative.initiative_name }}" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="owner" class="form-label">Owner *</label>
+                                <input type="text" class="form-control" id="owner" name="owner" value="{{ initiative.owner }}" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" name="description" rows="3">{{ initiative.description }}</textarea>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label for="budget" class="form-label">Budget</label>
+                                <input type="number" class="form-control" id="budget" name="budget" step="0.01" value="{{ initiative.budget }}">
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="actual_cost" class="form-label">Actual Cost</label>
+                                <input type="number" class="form-control" id="actual_cost" name="actual_cost" step="0.01" value="{{ initiative.actual_cost }}">
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="benefit_target" class="form-label">Benefit Target</label>
+                                <input type="number" class="form-control" id="benefit_target" name="benefit_target" step="0.01" value="{{ initiative.benefit_target }}">
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="benefit_achieved" class="form-label">Benefit Achieved</label>
+                                <input type="number" class="form-control" id="benefit_achieved" name="benefit_achieved" step="0.01" value="{{ initiative.benefit_achieved }}">
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label for="progress_percentage" class="form-label">Progress (%)</label>
+                                <input type="number" class="form-control" id="progress_percentage" name="progress_percentage" min="0" max="100" value="{{ initiative.progress_percentage }}">
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="risk_level" class="form-label">Risk Level</label>
+                                <select class="form-select" id="risk_level" name="risk_level">
+                                    <option value="Low" {% if initiative.risk_level == 'Low' %}selected{% endif %}>Low</option>
+                                    <option value="Medium" {% if initiative.risk_level == 'Medium' %}selected{% endif %}>Medium</option>
+                                    <option value="High" {% if initiative.risk_level == 'High' %}selected{% endif %}>High</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="status" class="form-label">Status</label>
+                                <select class="form-select" id="status" name="status">
+                                    <option value="Not Started" {% if initiative.status == 'Not Started' %}selected{% endif %}>Not Started</option>
+                                    <option value="In Progress" {% if initiative.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                                    <option value="Delayed" {% if initiative.status == 'Delayed' %}selected{% endif %}>Delayed</option>
+                                    <option value="Completed" {% if initiative.status == 'Completed' %}selected{% endif %}>Completed</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="start_date" class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="start_date" name="start_date" value="{{ initiative.start_date.strftime('%Y-%m-%d') if initiative.start_date else '' }}">
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label for="end_date" class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="end_date" name="end_date" value="{{ initiative.end_date.strftime('%Y-%m-%d') if initiative.end_date else '' }}">
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="{{ url_for('transformation_initiatives') }}" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Update Initiative
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

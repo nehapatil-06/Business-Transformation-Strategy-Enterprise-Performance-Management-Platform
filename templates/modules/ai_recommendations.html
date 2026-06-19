@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}AI Recommendations - Business Transformation Platform{% endblock %}
+
+{% block main_content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="h3">AI Recommendations</h1>
+            <p class="text-muted">Intelligent insights and recommendations powered by rule-based AI engine</p>
+        </div>
+    </div>
+    
+    <!-- Recommendations Grid -->
+    <div class="row">
+        {% for recommendation in recommendations %}
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-robot"></i> {{ recommendation.title }}
+                    </h5>
+                    <span class="badge bg-{{ 'danger' if recommendation.priority == 'High' else 'warning' if recommendation.priority == 'Medium' else 'info' }}">
+                        {{ recommendation.priority }}
+                    </span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <span class="badge bg-primary">{{ recommendation.category }}</span>
+                    </div>
+                    <p class="card-text">{{ recommendation.description }}</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div>
+                            <small class="text-muted">Confidence Score:</small>
+                            <div class="progress" style="height: 20px; width: 150px;">
+                                <div class="progress-bar bg-{{ 'success' if recommendation.confidence_score >= 80 else 'primary' if recommendation.confidence_score >= 60 else 'warning' }}"
+                                     role="progressbar"
+                                     style="width: {{ recommendation.confidence_score }}%"
+                                     aria-valuenow="{{ recommendation.confidence_score }}"
+                                     aria-valuemin="0"
+                                     aria-valuemax="100">
+                                    {{ "{:.0f}%".format(recommendation.confidence_score) }}
+                                </div>
+                            </div>
+                        </div>
+                        <span class="badge bg-{{ 'success' if recommendation.status == 'Implemented' else 'primary' if recommendation.status == 'In Progress' else 'warning' if recommendation.status == 'Pending' else 'secondary' }}">
+                            {{ recommendation.status }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    {% if not recommendations %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card glass-card">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-robot display-4 text-muted"></i>
+                    <p class="mt-3 text-muted">No AI recommendations available at this time.</p>
+                    <p class="text-muted">The AI engine analyzes your data and generates recommendations periodically.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

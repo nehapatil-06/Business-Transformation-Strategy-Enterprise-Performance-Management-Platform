@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block title %}Risk Management - Business Transformation Platform{% endblock %}
+
+{% block main_content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3">Risk Management</h1>
+                    <p class="text-muted">Identify, assess, and mitigate organizational risks</p>
+                </div>
+                <a href="{{ url_for('create_risk') }}" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Add Risk
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Risk KPI Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-warning">
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Total Risks</h6>
+                            <h3 class="mb-0">{{ total_risks }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-danger">
+                            <i class="bi bi-graph-up"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Avg Risk Score</h6>
+                            <h3 class="mb-0">{{ "{:.1f}".format(avg_risk_score) }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-info">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Open Risks</h6>
+                            <h3 class="mb-0">{{ risks | selectattr('status', 'equalto', 'Open') | list | length }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Charts -->
+    <div class="row mb-4">
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-pie-chart"></i> Risks by Category</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="categoryChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-bar-chart"></i> Risks by Impact Level</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="impactChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Risk Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-list-ul"></i> Risk Register</h5>
+                </div>
+                <div class="card-body">
+                    {% if risks %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Risk Name</th>
+                                    <th>Category</th>
+                                    <th>Impact</th>
+                                    <th>Probability</th>
+                                    <th>Risk Score</th>
+                                    <th>Status</th>
+                                    <th>Mitigation Plan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for risk in risks %}
+                                <tr>
+                                    <td><strong>{{ risk.risk_name }}</strong></td>
+                                    <td>{{ risk.category }}</td>
+                                    <td>
+                                        <span class="badge bg-{{ 'danger' if risk.impact == 'High' else 'warning' if risk.impact == 'Medium' else 'success' }}">
+                                            {{ risk.impact }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-{{ 'danger' if risk.probability == 'High' else 'warning' if risk.probability == 'Medium' else 'success' }}">
+                                            {{ risk.probability }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-{{ 'danger' if risk.risk_score >= 75 else 'warning' if risk.risk_score >= 50 else 'success' }}"
+                                                 role="progressbar"
+                                                 style="width: {{ risk.risk_score }}%"
+                                                 aria-valuenow="{{ risk.risk_score }}"
+                                                 aria-valuemin="0"
+                                                 aria-valuemax="100">
+                                                {{ "{:.0f}".format(risk.risk_score) }}
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-{{ 'success' if risk.status == 'Closed' else 'primary' if risk.status == 'In Progress' else 'warning' if risk.status == 'Open' else 'secondary' }}">
+                                            {{ risk.status }}
+                                        </span>
+                                    </td>
+                                    <td>{{ risk.mitigation_plan[:50] }}...</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="bi bi-shield-exclamation display-4 text-muted"></i>
+                        <p class="mt-3 text-muted">No risks found. Add your first risk to get started.</p>
+                        <a href="{{ url_for('create_risk') }}" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> Add Risk
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Category Chart
+const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+const categoryData = {{ risk_categories | tojson }};
+new Chart(categoryCtx, {
+    type: 'doughnut',
+    data: {
+        labels: categoryData.map(d => d[0]),
+        datasets: [{
+            data: categoryData.map(d => d[1]),
+            backgroundColor: [
+                'rgb(255, 99, 132)',
+                'rgb(54, 162, 235)',
+                'rgb(255, 205, 86)',
+                'rgb(75, 192, 192)',
+                'rgb(153, 102, 255)',
+                'rgb(255, 159, 64)'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+// Impact Chart
+const impactCtx = document.getElementById('impactChart').getContext('2d');
+const impactData = {{ risk_impacts | tojson }};
+new Chart(impactCtx, {
+    type: 'bar',
+    data: {
+        labels: impactData.map(d => d[0]),
+        datasets: [{
+            label: 'Count',
+            data: impactData.map(d => d[1]),
+            backgroundColor: [
+                'rgba(255, 99, 132, 0.8)',
+                'rgba(255, 205, 86, 0.8)',
+                'rgba(75, 192, 192, 0.8)'
+            ],
+            borderColor: [
+                'rgb(255, 99, 132)',
+                'rgb(255, 205, 86)',
+                'rgb(75, 192, 192)'
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,386 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Business Transformation Platform{% endblock %}
+
+{% block main_content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="h3">Executive Dashboard</h1>
+            <p class="text-muted">Welcome back, {{ current_user.full_name }}!</p>
+        </div>
+    </div>
+    
+    <!-- Executive Summary -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-lightbulb"></i> Executive Summary</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        {% for insight in summary %}
+                        <li class="mb-2"><i class="bi bi-check-circle text-success"></i> {{ insight }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- KPI Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-primary">
+                            <i class="bi bi-currency-dollar"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Total Revenue</h6>
+                            <h3 class="mb-0">${{ "{:,.2f}".format(total_revenue) }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-success">
+                            <i class="bi bi-graph-up"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Total Profit</h6>
+                            <h3 class="mb-0">${{ "{:,.2f}".format(total_profit) }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-danger">
+                            <i class="bi bi-graph-down"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Total Expenses</h6>
+                            <h3 class="mb-0">${{ "{:,.2f}".format(total_expenses) }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-warning">
+                            <i class="bi bi-rocket"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Active Initiatives</h6>
+                            <h3 class="mb-0">{{ active_initiatives }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-info">
+                            <i class="bi bi-bullseye"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Strategic Goals</h6>
+                            <h3 class="mb-0">{{ strategic_goals }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-secondary">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Employee Productivity</h6>
+                            <h3 class="mb-0">{{ "{:.1f}%".format(avg_productivity) }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-purple">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Customer Satisfaction</h6>
+                            <h3 class="mb-0">{{ "{:.1f}%".format(avg_satisfaction) }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-orange">
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Risk Index</h6>
+                            <h3 class="mb-0">{{ "{:.1f}".format(risk_index) }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Charts Row -->
+    <div class="row mb-4">
+        <div class="col-lg-8 mb-4">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-graph-up"></i> Revenue Trend</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="revenueChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 mb-4">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-pie-chart"></i> Expense Breakdown</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="expenseChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-4">
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-bullseye"></i> Goal Progress</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="goalProgressChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-rocket"></i> Initiative Progress</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="initiativeProgressChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notifications -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card glass-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0"><i class="bi bi-bell"></i> Recent Notifications</h5>
+                    <a href="{{ url_for('ai_recommendations') }}" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                <div class="card-body">
+                    {% if notifications %}
+                    <div class="list-group">
+                        {% for notification in notifications %}
+                        <div class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">{{ notification.title }}</h6>
+                                <small class="text-muted">{{ notification.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                            </div>
+                            <p class="mb-1">{{ notification.message }}</p>
+                            <small>
+                                <span class="badge bg-{{ 'danger' if notification.priority == 'High' else 'warning' if notification.priority == 'Medium' else 'info' }}">
+                                    {{ notification.priority }}
+                                </span>
+                            </small>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted mb-0">No notifications at this time.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Revenue Trend Chart
+const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+const revenueData = {{ revenue_trend | tojson }};
+new Chart(revenueCtx, {
+    type: 'line',
+    data: {
+        labels: revenueData.map(d => 'Month ' + d.month),
+        datasets: [{
+            label: 'Revenue',
+            data: revenueData.map(d => d.amount),
+            borderColor: 'rgb(75, 192, 192)',
+            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            tension: 0.1,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    callback: function(value) {
+                        return '$' + value.toLocaleString();
+                    }
+                }
+            }
+        }
+    }
+});
+
+// Expense Breakdown Chart
+const expenseCtx = document.getElementById('expenseChart').getContext('2d');
+const expenseData = {{ expense_breakdown | tojson }};
+new Chart(expenseCtx, {
+    type: 'doughnut',
+    data: {
+        labels: expenseData.map(d => d.category),
+        datasets: [{
+            data: expenseData.map(d => d.amount),
+            backgroundColor: [
+                'rgb(255, 99, 132)',
+                'rgb(54, 162, 235)',
+                'rgb(255, 205, 86)',
+                'rgb(75, 192, 192)',
+                'rgb(153, 102, 255)',
+                'rgb(255, 159, 64)',
+                'rgb(201, 203, 207)'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+// Goal Progress Chart
+const goalCtx = document.getElementById('goalProgressChart').getContext('2d');
+const goalData = {{ goal_progress | tojson }};
+new Chart(goalCtx, {
+    type: 'bar',
+    data: {
+        labels: goalData.map(d => d.name.substring(0, 20) + '...'),
+        datasets: [{
+            label: 'Progress %',
+            data: goalData.map(d => d.progress),
+            backgroundColor: 'rgba(54, 162, 235, 0.8)',
+            borderColor: 'rgb(54, 162, 235)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        indexAxis: 'y',
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            x: {
+                beginAtZero: true,
+                max: 100
+            }
+        }
+    }
+});
+
+// Initiative Progress Chart
+const initiativeCtx = document.getElementById('initiativeProgressChart').getContext('2d');
+const initiativeData = {{ initiative_progress | tojson }};
+new Chart(initiativeCtx, {
+    type: 'bar',
+    data: {
+        labels: initiativeData.map(d => d.name.substring(0, 20) + '...'),
+        datasets: [{
+            label: 'Progress %',
+            data: initiativeData.map(d => d.progress),
+            backgroundColor: 'rgba(255, 99, 132, 0.8)',
+            borderColor: 'rgb(255, 99, 132)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        indexAxis: 'y',
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            x: {
+                beginAtZero: true,
+                max: 100
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

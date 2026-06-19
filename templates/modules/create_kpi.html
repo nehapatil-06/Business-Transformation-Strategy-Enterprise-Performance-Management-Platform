@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Create KPI - Business Transformation Platform{% endblock %}
+
+{% block main_content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3">Create KPI</h1>
+                    <p class="text-muted">Define a new Key Performance Indicator</p>
+                </div>
+                <a href="{{ url_for('kpi_management') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Back to KPIs
+                </a>
+            </div>
+            
+            <div class="card glass-card">
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('create_kpi') }}">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="kpi_name" class="form-label">KPI Name *</label>
+                                <input type="text" class="form-control" id="kpi_name" name="kpi_name" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="department" class="form-label">Department *</label>
+                                <input type="text" class="form-control" id="department" name="department" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label for="target" class="form-label">Target</label>
+                                <input type="number" class="form-control" id="target" name="target" step="0.01" value="0">
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="actual" class="form-label">Actual</label>
+                                <input type="number" class="form-control" id="actual" name="actual" step="0.01" value="0">
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="performance_score" class="form-label">Performance Score (%)</label>
+                                <input type="number" class="form-control" id="performance_score" name="performance_score" min="0" max="100" value="0">
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="status" class="form-label">Status</label>
+                                <select class="form-select" id="status" name="status">
+                                    <option value="Critical">Critical</option>
+                                    <option value="Average">Average</option>
+                                    <option value="Good">Good</option>
+                                    <option value="Excellent">Excellent</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="{{ url_for('kpi_management') }}" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Create KPI
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

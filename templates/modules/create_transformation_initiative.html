@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Create Transformation Initiative - Business Transformation Platform{% endblock %}
+
+{% block main_content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3">Create Transformation Initiative</h1>
+                    <p class="text-muted">Define a new transformation project</p>
+                </div>
+                <a href="{{ url_for('transformation_initiatives') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Back to Initiatives
+                </a>
+            </div>
+            
+            <div class="card glass-card">
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('create_transformation_initiative') }}">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="initiative_name" class="form-label">Initiative Name *</label>
+                                <input type="text" class="form-control" id="initiative_name" name="initiative_name" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="owner" class="form-label">Owner *</label>
+                                <input type="text" class="form-control" id="owner" name="owner" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label for="budget" class="form-label">Budget</label>
+                                <input type="number" class="form-control" id="budget" name="budget" step="0.01" value="0">
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="actual_cost" class="form-label">Actual Cost</label>
+                                <input type="number" class="form-control" id="actual_cost" name="actual_cost" step="0.01" value="0">
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="benefit_target" class="form-label">Benefit Target</label>
+                                <input type="number" class="form-control" id="benefit_target" name="benefit_target" step="0.01" value="0">
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="benefit_achieved" class="form-label">Benefit Achieved</label>
+                                <input type="number" class="form-control" id="benefit_achieved" name="benefit_achieved" step="0.01" value="0">
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label for="progress_percentage" class="form-label">Progress (%)</label>
+                                <input type="number" class="form-control" id="progress_percentage" name="progress_percentage" min="0" max="100" value="0">
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="risk_level" class="form-label">Risk Level</label>
+                                <select class="form-select" id="risk_level" name="risk_level">
+                                    <option value="Low">Low</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="status" class="form-label">Status</label>
+                                <select class="form-select" id="status" name="status">
+                                    <option value="Not Started">Not Started</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Delayed">Delayed</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="start_date" class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="start_date" name="start_date">
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label for="end_date" class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="end_date" name="end_date">
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="{{ url_for('transformation_initiatives') }}" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Create Initiative
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

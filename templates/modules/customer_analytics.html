@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Analytics - Business Transformation Platform{% endblock %}
+
+{% block main_content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="h3">Customer Analytics</h1>
+            <p class="text-muted">Comprehensive customer performance analysis</p>
+        </div>
+    </div>
+    
+    <!-- Customer KPI Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-primary">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Total Customers</h6>
+                            <h3 class="mb-0">{{ total_customers }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-success">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Avg Satisfaction</h6>
+                            <h3 class="mb-0">{{ "{:.1f}%".format(avg_satisfaction) }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-info">
+                            <i class="bi bi-currency-dollar"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Total Revenue</h6>
+                            <h3 class="mb-0">${"{:,.0f}".format(total_revenue) }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-warning">
+                            <i class="bi bi-graph-up"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Avg Revenue/Customer</h6>
+                            <h3 class="mb-0">${"{:,.0f}".format(total_revenue / total_customers if total_customers > 0 else 0) }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Charts -->
+    <div class="row mb-4">
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-pie-chart"></i> Customer Segmentation</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="segmentationChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-globe"></i> Regional Distribution</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="regionalChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Customer Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-list-ul"></i> Customer List</h5>
+                </div>
+                <div class="card-body">
+                    {% if customers %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Customer Name</th>
+                                    <th>Segment</th>
+                                    <th>Region</th>
+                                    <th>Revenue Contribution</th>
+                                    <th>Satisfaction Score</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for customer in customers[:20] %}
+                                <tr>
+                                    <td><strong>{{ customer.customer_name }}</strong></td>
+                                    <td>{{ customer.segment }}</td>
+                                    <td>{{ customer.region }}</td>
+                                    <td>${{ "{:,.2f}".format(customer.revenue_contribution) }}</td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-{{ 'success' if customer.satisfaction_score >= 85 else 'primary' if customer.satisfaction_score >= 75 else 'warning' if customer.satisfaction_score >= 60 else 'danger' }}"
+                                                 role="progressbar"
+                                                 style="width: {{ customer.satisfaction_score }}%"
+                                                 aria-valuenow="{{ customer.satisfaction_score }}"
+                                                 aria-valuemin="0"
+                                                 aria-valuemax="100">
+                                                {{ "{:.1f}%".format(customer.satisfaction_score) }}
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-{{ 'success' if customer.status == 'Active' else 'secondary' }}">
+                                            {{ customer.status }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="bi bi-people display-4 text-muted"></i>
+                        <p class="mt-3 text-muted">No customers found.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Segmentation Chart
+const segmentationCtx = document.getElementById('segmentationChart').getContext('2d');
+const segmentationData = {{ segments | tojson }};
+new Chart(segmentationCtx, {
+    type: 'doughnut',
+    data: {
+        labels: segmentationData.map(d => d[0]),
+        datasets: [{
+            data: segmentationData.map(d => d[1]),
+            backgroundColor: [
+                'rgb(255, 99, 132)',
+                'rgb(54, 162, 235)',
+                'rgb(255, 205, 86)',
+                'rgb(75, 192, 192)'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+// Regional Chart
+const regionalCtx = document.getElementById('regionalChart').getContext('2d');
+const regionalData = {{ regions | tojson }};
+new Chart(regionalCtx, {
+    type: 'bar',
+    data: {
+        labels: regionalData.map(d => d[0]),
+        datasets: [{
+            label: 'Customers',
+            data: regionalData.map(d => d[1]),
+            backgroundColor: 'rgba(54, 162, 235, 0.8)',
+            borderColor: 'rgb(54, 162, 235)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

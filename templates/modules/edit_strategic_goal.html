@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Strategic Goal - Business Transformation Platform{% endblock %}
+
+{% block main_content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3">Edit Strategic Goal</h1>
+                    <p class="text-muted">Update strategic goal details</p>
+                </div>
+                <a href="{{ url_for('strategic_goals') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Back to Goals
+                </a>
+            </div>
+            
+            <div class="card glass-card">
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('edit_strategic_goal', id=goal.id) }}">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="goal_name" class="form-label">Goal Name *</label>
+                                <input type="text" class="form-control" id="goal_name" name="goal_name" value="{{ goal.goal_name }}" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="owner" class="form-label">Owner *</label>
+                                <input type="text" class="form-control" id="owner" name="owner" value="{{ goal.owner }}" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" name="description" rows="3">{{ goal.description }}</textarea>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="target_value" class="form-label">Target Value</label>
+                                <input type="number" class="form-control" id="target_value" name="target_value" step="0.01" value="{{ goal.target_value }}">
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label for="actual_value" class="form-label">Actual Value</label>
+                                <input type="number" class="form-control" id="actual_value" name="actual_value" step="0.01" value="{{ goal.actual_value }}">
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label for="progress_percentage" class="form-label">Progress (%)</label>
+                                <input type="number" class="form-control" id="progress_percentage" name="progress_percentage" min="0" max="100" value="{{ goal.progress_percentage }}">
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="start_date" class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="start_date" name="start_date" value="{{ goal.start_date.strftime('%Y-%m-%d') if goal.start_date else '' }}">
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label for="end_date" class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="end_date" name="end_date" value="{{ goal.end_date.strftime('%Y-%m-%d') if goal.end_date else '' }}">
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label for="status" class="form-label">Status</label>
+                                <select class="form-select" id="status" name="status">
+                                    <option value="Not Started" {% if goal.status == 'Not Started' %}selected{% endif %}>Not Started</option>
+                                    <option value="In Progress" {% if goal.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                                    <option value="Delayed" {% if goal.status == 'Delayed' %}selected{% endif %}>Delayed</option>
+                                    <option value="Completed" {% if goal.status == 'Completed' %}selected{% endif %}>Completed</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="{{ url_for('strategic_goals') }}" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Update Goal
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

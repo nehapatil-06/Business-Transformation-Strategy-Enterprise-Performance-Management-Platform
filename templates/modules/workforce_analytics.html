@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+
+{% block title %}Workforce Analytics - Business Transformation Platform{% endblock %}
+
+{% block main_content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="h3">Workforce Analytics</h1>
+            <p class="text-muted">Comprehensive workforce performance analysis</p>
+        </div>
+    </div>
+    
+    <!-- Workforce KPI Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-primary">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Total Employees</h6>
+                            <h3 class="mb-0">{{ total_employees }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-success">
+                            <i class="bi bi-graph-up"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Avg Productivity</h6>
+                            <h3 class="mb-0">{{ "{:.1f}%".format(avg_productivity) }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-info">
+                            <i class="bi bi-book"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Total Training Hours</h6>
+                            <h3 class="mb-0">{{ "{:,.0f}".format(total_training_hours) }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-warning">
+                            <i class="bi bi-cash"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-0">Avg Salary</h6>
+                            <h3 class="mb-0">${"{:,.0f}".format(avg_salary) }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Charts -->
+    <div class="row mb-4">
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-pie-chart"></i> Department Distribution</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="departmentChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-bar-chart"></i> Productivity by Department</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="productivityChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Employee Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-list-ul"></i> Employee List</h5>
+                </div>
+                <div class="card-body">
+                    {% if employees %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Employee Name</th>
+                                    <th>Department</th>
+                                    <th>Designation</th>
+                                    <th>Salary</th>
+                                    <th>Productivity Score</th>
+                                    <th>Training Hours</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for employee in employees[:20] %}
+                                <tr>
+                                    <td><strong>{{ employee.employee_name }}</strong></td>
+                                    <td>{{ employee.department }}</td>
+                                    <td>{{ employee.designation }}</td>
+                                    <td>${"{:,.2f}".format(employee.salary) }}</td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-{{ 'success' if employee.productivity_score >= 85 else 'primary' if employee.productivity_score >= 75 else 'warning' if employee.productivity_score >= 60 else 'danger' }}"
+                                                 role="progressbar"
+                                                 style="width: {{ employee.productivity_score }}%"
+                                                 aria-valuenow="{{ employee.productivity_score }}"
+                                                 aria-valuemin="0"
+                                                 aria-valuemax="100">
+                                                {{ "{:.1f}%".format(employee.productivity_score) }}
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>{{ "{:.0f}".format(employee.training_hours) }}</td>
+                                    <td>
+                                        <span class="badge bg-{{ 'success' if employee.status == 'Active' else 'secondary' }}">
+                                            {{ employee.status }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="bi bi-people display-4 text-muted"></i>
+                        <p class="mt-3 text-muted">No employees found.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Department Chart
+const departmentCtx = document.getElementById('departmentChart').getContext('2d');
+const departmentData = {{ departments | tojson }};
+new Chart(departmentCtx, {
+    type: 'doughnut',
+    data: {
+        labels: departmentData.map(d => d[0]),
+        datasets: [{
+            data: departmentData.map(d => d[1]),
+            backgroundColor: [
+                'rgb(255, 99, 132)',
+                'rgb(54, 162, 235)',
+                'rgb(255, 205, 86)',
+                'rgb(75, 192, 192)',
+                'rgb(153, 102, 255)',
+                'rgb(255, 159, 64)',
+                'rgb(201, 203, 207)',
+                'rgb(255, 99, 255)'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+// Productivity Chart
+const productivityCtx = document.getElementById('productivityChart').getContext('2d');
+new Chart(productivityCtx, {
+    type: 'bar',
+    data: {
+        labels: departmentData.map(d => d[0]),
+        datasets: [{
+            label: 'Employees',
+            data: departmentData.map(d => d[1]),
+            backgroundColor: 'rgba(54, 162, 235, 0.8)',
+            borderColor: 'rgb(54, 162, 235)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Create Gap Analysis - Business Transformation Platform{% endblock %}
+
+{% block main_content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3">Create Gap Analysis</h1>
+                    <p class="text-muted">Identify performance gaps and improvement opportunities</p>
+                </div>
+                <a href="{{ url_for('gap_analysis') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Back to Gap Analysis
+                </a>
+            </div>
+            
+            <div class="card glass-card">
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('create_gap') }}">
+                        <div class="mb-3">
+                            <label for="area" class="form-label">Area *</label>
+                            <input type="text" class="form-control" id="area" name="area" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="current_state" class="form-label">Current State *</label>
+                            <textarea class="form-control" id="current_state" name="current_state" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="future_state" class="form-label">Future State *</label>
+                            <textarea class="form-control" id="future_state" name="future_state" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="gap_percentage" class="form-label">Gap Percentage (%)</label>
+                                <input type="number" class="form-control" id="gap_percentage" name="gap_percentage" min="0" max="100" value="0">
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label for="priority" class="form-label">Priority</label>
+                                <select class="form-select" id="priority" name="priority">
+                                    <option value="Low">Low</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label for="status" class="form-label">Status</label>
+                                <select class="form-select" id="status" name="status">
+                                    <option value="Open" selected>Open</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Closed">Closed</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="recommendation" class="form-label">Recommendation</label>
+                            <textarea class="form-control" id="recommendation" name="recommendation" rows="3"></textarea>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="{{ url_for('gap_analysis') }}" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Create Gap Analysis
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

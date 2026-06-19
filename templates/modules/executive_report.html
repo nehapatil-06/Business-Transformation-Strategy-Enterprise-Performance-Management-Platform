@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block title %}Executive Report - Business Transformation Platform{% endblock %}
+
+{% block main_content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3">Executive Report</h1>
+                    <p class="text-muted">Comprehensive business performance summary</p>
+                </div>
+                <div>
+                    <a href="{{ url_for('export_report', report_type='executive') }}" class="btn btn-success">
+                        <i class="bi bi-file-earmark-excel"></i> Export to Excel
+                    </a>
+                    <a href="{{ url_for('reports') }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Back to Reports
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Executive Summary -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-lightbulb"></i> Executive Summary</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <div class="text-center">
+                                <h6 class="text-muted">Total Revenue</h6>
+                                <h3 class="text-primary">${"{:,.2f}".format(total_revenue) }}</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="text-center">
+                                <h6 class="text-muted">Total Expenses</h6>
+                                <h3 class="text-danger">${"{:,.2f}".format(total_expenses) }</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="text-center">
+                                <h6 class="text-muted">Total Profit</h6>
+                                <h3 class="text-success">${"{:,.2f}".format(total_profit) }</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="text-center">
+                                <h6 class="text-muted">Active Goals</h6>
+                                <h3 class="text-info">{{ goals | length }}</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Strategic Goals Summary -->
+    <div class="row mb-4">
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-bullseye"></i> Strategic Goals Summary</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Goal</th>
+                                <th>Progress</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for goal in goals[:5] %}
+                            <tr>
+                                <td>{{ goal.goal_name[:30] }}...</td>
+                                <td>{{ "{:.0f}%".format(goal.progress_percentage) }}</td>
+                                <td>
+                                    <span class="badge bg-{{ 'success' if goal.status == 'Completed' else 'primary' if goal.status == 'In Progress' else 'warning' if goal.status == 'Delayed' else 'secondary' }}">
+                                        {{ goal.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-rocket"></i> Transformation Initiatives Summary</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Initiative</th>
+                                <th>Progress</th>
+                                <th>Risk Level</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for initiative in initiatives[:5] %}
+                            <tr>
+                                <td>{{ initiative.initiative_name[:30] }}...</td>
+                                <td>{{ "{:.0f}%".format(initiative.progress_percentage) }}</td>
+                                <td>
+                                    <span class="badge bg-{{ 'danger' if initiative.risk_level == 'High' else 'warning' if initiative.risk_level == 'Medium' else 'success' }}">
+                                        {{ initiative.risk_level }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- KPI Summary -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-bar-chart"></i> KPI Summary</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>KPI Name</th>
+                                <th>Department</th>
+                                <th>Target</th>
+                                <th>Actual</th>
+                                <th>Performance Score</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for kpi in kpis[:10] %}
+                            <tr>
+                                <td>{{ kpi.kpi_name }}</td>
+                                <td>{{ kpi.department }}</td>
+                                <td>{{ "{:,.2f}".format(kpi.target) }}</td>
+                                <td>{{ "{:,.2f}".format(kpi.actual) }}</td>
+                                <td>{{ "{:.0f}%".format(kpi.performance_score) }}</td>
+                                <td>
+                                    <span class="badge bg-{{ 'success' if kpi.status == 'Excellent' else 'primary' if kpi.status == 'Good' else 'warning' if kpi.status == 'Average' else 'danger' }}">
+                                        {{ kpi.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Risk Summary -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-exclamation-triangle"></i> Risk Summary</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Risk Name</th>
+                                <th>Category</th>
+                                <th>Impact</th>
+                                <th>Probability</th>
+                                <th>Risk Score</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for risk in risks[:10] %}
+                            <tr>
+                                <td>{{ risk.risk_name }}</td>
+                                <td>{{ risk.category }}</td>
+                                <td>{{ risk.impact }}</td>
+                                <td>{{ risk.probability }}</td>
+                                <td>{{ "{:.0f}".format(risk.risk_score) }}</td>
+                                <td>
+                                    <span class="badge bg-{{ 'success' if risk.status == 'Closed' else 'primary' if risk.status == 'In Progress' else 'warning' if risk.status == 'Open' else 'secondary' }}">
+                                        {{ risk.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

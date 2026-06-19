@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}SWOT Analysis - Business Transformation Platform{% endblock %}
+
+{% block main_content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3">SWOT Analysis</h1>
+                    <p class="text-muted">Strategic planning through Strengths, Weaknesses, Opportunities, and Threats</p>
+                </div>
+                <a href="{{ url_for('create_swot') }}" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Add SWOT Item
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- SWOT Matrix -->
+    <div class="row mb-4">
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card border-success">
+                <div class="card-header bg-success text-white">
+                    <h5 class="card-title mb-0"><i class="bi bi-plus-circle"></i> Strengths</h5>
+                </div>
+                <div class="card-body">
+                    {% if strengths %}
+                    <ul class="list-group">
+                        {% for item in strengths %}
+                        <li class="list-group-item">
+                            <strong>{{ item.description }}</strong>
+                            <br>
+                            <small class="text-muted">{{ item.category }} | Priority: {{ item.priority }}</small>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="text-muted">No strengths identified yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card border-warning">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="card-title mb-0"><i class="bi bi-dash-circle"></i> Weaknesses</h5>
+                </div>
+                <div class="card-body">
+                    {% if weaknesses %}
+                    <ul class="list-group">
+                        {% for item in weaknesses %}
+                        <li class="list-group-item">
+                            <strong>{{ item.description }}</strong>
+                            <br>
+                            <small class="text-muted">{{ item.category }} | Priority: {{ item.priority }}</small>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="text-muted">No weaknesses identified yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card border-info">
+                <div class="card-header bg-info text-white">
+                    <h5 class="card-title mb-0"><i class="bi bi-lightbulb"></i> Opportunities</h5>
+                </div>
+                <div class="card-body">
+                    {% if opportunities %}
+                    <ul class="list-group">
+                        {% for item in opportunities %}
+                        <li class="list-group-item">
+                            <strong>{{ item.description }}</strong>
+                            <br>
+                            <small class="text-muted">{{ item.category }} | Priority: {{ item.priority }}</small>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="text-muted">No opportunities identified yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="card-title mb-0"><i class="bi bi-exclamation-triangle"></i> Threats</h5>
+                </div>
+                <div class="card-body">
+                    {% if threats %}
+                    <ul class="list-group">
+                        {% for item in threats %}
+                        <li class="list-group-item">
+                            <strong>{{ item.description }}</strong>
+                            <br>
+                            <small class="text-muted">{{ item.category }} | Priority: {{ item.priority }}</small>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="text-muted">No threats identified yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

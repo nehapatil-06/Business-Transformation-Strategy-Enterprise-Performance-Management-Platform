@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Reports Center - Business Transformation Platform{% endblock %}
+
+{% block main_content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="h3">Reports Center</h1>
+            <p class="text-muted">Generate and export comprehensive business reports</p>
+        </div>
+    </div>
+    
+    <!-- Report Types -->
+    <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card glass-card h-100">
+                <div class="card-body text-center">
+                    <div class="report-icon bg-primary">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </div>
+                    <h5 class="card-title mt-3">Executive Report</h5>
+                    <p class="card-text text-muted">Comprehensive executive summary with key metrics and insights</p>
+                    <a href="{{ url_for('executive_report') }}" class="btn btn-primary">
+                        <i class="bi bi-eye"></i> View Report
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card glass-card h-100">
+                <div class="card-body text-center">
+                    <div class="report-icon bg-success">
+                        <i class="bi bi-currency-dollar"></i>
+                    </div>
+                    <h5 class="card-title mt-3">Financial Report</h5>
+                    <p class="card-text text-muted">Detailed financial performance analysis and metrics</p>
+                    <a href="{{ url_for('financial_analytics') }}" class="btn btn-success">
+                        <i class="bi bi-eye"></i> View Report
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card glass-card h-100">
+                <div class="card-body text-center">
+                    <div class="report-icon bg-info">
+                        <i class="bi bi-gear"></i>
+                    </div>
+                    <h5 class="card-title mt-3">Operational Report</h5>
+                    <p class="card-text text-muted">Operational efficiency and process performance metrics</p>
+                    <a href="{{ url_for('operational_excellence') }}" class="btn btn-info">
+                        <i class="bi bi-eye"></i> View Report
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card glass-card h-100">
+                <div class="card-body text-center">
+                    <div class="report-icon bg-warning">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <h5 class="card-title mt-3">Workforce Report</h5>
+                    <p class="card-text text-muted">Employee productivity, engagement, and training analytics</p>
+                    <a href="{{ url_for('workforce_analytics') }}" class="btn btn-warning">
+                        <i class="bi bi-eye"></i> View Report
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card glass-card h-100">
+                <div class="card-body text-center">
+                    <div class="report-icon bg-purple">
+                        <i class="bi bi-heart"></i>
+                    </div>
+                    <h5 class="card-title mt-3">Customer Report</h5>
+                    <p class="card-text text-muted">Customer satisfaction, segmentation, and retention metrics</p>
+                    <a href="{{ url_for('customer_analytics') }}" class="btn btn-purple">
+                        <i class="bi bi-eye"></i> View Report
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card glass-card h-100">
+                <div class="card-body text-center">
+                    <div class="report-icon bg-danger">
+                        <i class="bi bi-rocket"></i>
+                    </div>
+                    <h5 class="card-title mt-3">Transformation Report</h5>
+                    <p class="card-text text-muted">Strategic goals and transformation initiatives progress</p>
+                    <a href="{{ url_for('strategic_goals') }}" class="btn btn-danger">
+                        <i class="bi bi-eye"></i> View Report
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Export Options -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-download"></i> Export Executive Report</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex gap-2">
+                        <a href="{{ url_for('export_report', report_type='executive') }}" class="btn btn-success">
+                            <i class="bi bi-file-earmark-excel"></i> Export to Excel
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Gap Analysis - Business Transformation Platform{% endblock %}
+
+{% block main_content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3">Gap Analysis</h1>
+                    <p class="text-muted">Identify performance gaps and improvement opportunities</p>
+                </div>
+                <a href="{{ url_for('create_gap') }}" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Create Gap Analysis
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Gap Analysis Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="bi bi-list-ul"></i> Gap Analysis Results</h5>
+                </div>
+                <div class="card-body">
+                    {% if gaps %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Area</th>
+                                    <th>Current State</th>
+                                    <th>Future State</th>
+                                    <th>Gap %</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Recommendation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for gap in gaps %}
+                                <tr>
+                                    <td><strong>{{ gap.area }}</strong></td>
+                                    <td>{{ gap.current_state[:50] }}...</td>
+                                    <td>{{ gap.future_state[:50] }}...</td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-{{ 'danger' if gap.gap_percentage >= 60 else 'warning' if gap.gap_percentage >= 40 else 'success' }}"
+                                                 role="progressbar"
+                                                 style="width: {{ gap.gap_percentage }}%"
+                                                 aria-valuenow="{{ gap.gap_percentage }}"
+                                                 aria-valuemin="0"
+                                                 aria-valuemax="100">
+                                                {{ "{:.0f}%".format(gap.gap_percentage) }}
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-{{ 'danger' if gap.priority == 'High' else 'warning' if gap.priority == 'Medium' else 'success' }}">
+                                            {{ gap.priority }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-{{ 'success' if gap.status == 'Closed' else 'primary' if gap.status == 'In Progress' else 'warning' if gap.status == 'Open' else 'secondary' }}">
+                                            {{ gap.status }}
+                                        </span>
+                                    </td>
+                                    <td>{{ gap.recommendation[:50] }}...</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="bi bi-graph-up-arrow display-4 text-muted"></i>
+                        <p class="mt-3 text-muted">No gap analysis found. Create your first analysis to get started.</p>
+                        <a href="{{ url_for('create_gap') }}" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> Create Gap Analysis
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
